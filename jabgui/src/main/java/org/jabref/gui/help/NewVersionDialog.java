@@ -27,11 +27,11 @@ public class NewVersionDialog extends BaseDialog<Boolean> {
         this.getDialogPane().getButtonTypes().addAll(btnIgnoreUpdate, btnDownloadUpdate, btnRemindMeLater);
         this.setResultConverter(button -> {
             if (button == btnIgnoreUpdate) {
-                return false;
+                return true;
             } else if (button == btnDownloadUpdate) {
                 nativeDesktop.openBrowserShowPopup(Version.JABREF_DOWNLOAD_URL, dialogService);
             }
-            return true;
+            return false;
         });
         Button defaultButton = (Button) this.getDialogPane().lookupButton(btnDownloadUpdate);
         defaultButton.setDefaultButton(true);
